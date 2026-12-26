@@ -1,0 +1,58 @@
+{
+  "name": "deckle-ui-mcp",
+  "version": "1.0.0",
+  "description": "Free MCP server for Deckle UI — serves the 12 free MIT core components (source, usage, install) and the 8 editorial design rules. Never serves Pro source.",
+  "license": "MIT",
+  "author": "Joviseo",
+  "homepage": "https://github.com/joviseo/deckle-ui-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joviseo/deckle-ui-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/joviseo/deckle-ui-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "deckle-ui",
+    "react",
+    "ui-library",
+    "shadcn",
+    "design-system",
+    "editorial"
+  ],
+  "type": "module",
+  "bin": {
+    "deckle-ui-mcp": "dist/stdio.js"
+  },
+  "main": "dist/stdio.js",
+  "exports": {
+    ".": "./dist/stdio.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/stdio.js",
+    "dev": "tsx src/stdio.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
